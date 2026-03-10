@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Patient Management</h2>
+    <a href="{{ url_for('add_patient') }}" class="btn-primary">+ Add Patient</a>
+</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search patients..." onkeyup="searchTable()">
+</div>
+
+<table id="patientTable" class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Disease</th>
+            <th>Admission Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.disease }}</td>
+            <td>{{ patient.admission_date }}</td>
+
+            <td>
+                <!-- Edit Button -->
+                <a href="{{ url_for('edit_patient', id=patient.id) }}" class="edit-btn">
+                    Edit
+                </a>
+
+                <!-- Delete Button (SAFE METHOD) -->
+                <form action="{{ url_for('delete', id=patient.id) }}" 
+                      method="POST" 
+                      style="display:inline;">
+                    <button type="submit"
+                            class="btn-danger"
+                            onclick="return confirm('Are you sure you want to delete this patient?')">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#patientTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+```
+<h2 class="mb-4 text-center">Healthcare Analytics Report</h2>
+
+<!-- Download Button -->
+<div class="text-end mb-3">
+    <button onclick="window.print()" class="btn btn-dark">
+        Download Report (PDF)
+    </button>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-lg border-0 bg-primary text-white">
+            <div class="card-body text-center">
+                <h5>Total Patients</h5>
+                <h2>{{ total_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-lg border-0 bg-success text-white">
+            <div class="card-body text-center">
+                <h5>Today's Patients</h5>
+                <h2>{{ today_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-lg border-0 bg-info text-white">
+            <div class="card-body text-center">
+                <h5>Male Patients</h5>
+                <h2>{{ male_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-lg border-0 bg-danger text-white">
+            <div class="card-body text-center">
+                <h5>Female Patients</h5>
+                <h2>{{ female_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+
+    <!-- Gender Chart -->
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-header bg-dark text-white">
+                Gender Distribution
+            </div>
+            <div class="card-body">
+                <canvas id="genderChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Comparison Chart -->
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-header bg-secondary text-white">
+                Patient Comparison
+            </div>
+            <div class="card-body">
+                <canvas id="patientChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Patient Data Table -->
+<div class="card shadow-lg">
+    <div class="card-header bg-secondary text-white">
+        Patient Summary Table
+    </div>
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Total</th>
+                    <th>Today</th>
+                    <th>Male</th>
+                    <th>Female</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>{{ total_patients }}</td>
+                    <td>{{ today_patients }}</td>
+                    <td>{{ male_count }}</td>
+                    <td>{{ female_count }}</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+```
+
+</div>
+
+<div class="card shadow-lg mt-4">
+
+    <div class="card-header bg-info text-white">
+        Top Diseases
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Disease</th>
+                    <th>Patients</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for disease, count in top_diseases %}
+                <tr>
+                    <td>{{ disease }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Chart.js CDN -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // Gender Pie Chart
+    const ctx = document.getElementById('genderChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Male', 'Female'],
+            datasets: [{
+                data: [{{ male_count }}, {{ female_count }}],
+                backgroundColor: [
+                    'rgba(54,162,235,0.8)',
+                    'rgba(255,99,132,0.8)'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+
+    // Patient Comparison Bar Chart
+    const ctx2 = document.getElementById('patientChart').getContext('2d');
+
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Total Patients', "Today's Patients"],
+            datasets: [{
+                label: 'Patient Data',
+                data: [{{ total_patients }}, {{ today_patients }}],
+                backgroundColor: [
+                    'rgba(54,162,235,0.8)',
+                    'rgba(75,192,192,0.8)'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+</script>
+
+{% endblock %}

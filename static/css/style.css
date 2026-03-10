@@ -1,0 +1,283 @@
+/* ===============================
+   GLOBAL STYLES
+=================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* ===============================
+   NAVBAR
+=================================*/
+
+.navbar {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.navbar h2 {
+    font-size: 22px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    opacity: 0.8;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+/* ===============================
+   CONTAINER
+=================================*/
+
+.container {
+    padding: 30px;
+}
+
+/* ===============================
+   AUTH (LOGIN / REGISTER)
+=================================*/
+
+.auth-body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.auth-card {
+    background: white;
+    padding: 35px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* ===============================
+   FORMS
+=================================*/
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* ===============================
+   BUTTONS
+=================================*/
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+/* ===============================
+   ALERTS
+=================================*/
+
+.alert {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #2ecc71;
+    color: white;
+}
+
+.alert-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.alert-warning {
+    background: #f39c12;
+    color: white;
+}
+
+/* ===============================
+   TABLE STYLING
+=================================*/
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.data-table th {
+    background: #3498db;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+.data-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* ===============================
+   PAGE HEADER
+=================================*/
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* ===============================
+   SEARCH BOX
+=================================*/
+
+.search-box {
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    width: 250px;
+}
+
+/* ===============================
+   FORM CARD
+=================================*/
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   DASHBOARD CHARTS
+=================================*/
+
+canvas {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+=================================*/
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-card {
+        width: 100%;
+    }
+
+    .auth-card {
+        width: 90%;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+}

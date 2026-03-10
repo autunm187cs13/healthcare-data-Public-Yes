@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add New Patient</h2>
+
+<form method="POST" class="form-card">
+
+```
+<div class="form-group">
+    <label>Name</label>
+    <input type="text" name="name" id="patientName" required>
+</div>
+
+<div class="form-group">
+    <label>Age</label>
+    <input type="number" name="age" id="patientAge" required>
+</div>
+
+<div class="form-group">
+    <label>Gender</label>
+    <select name="gender" id="patientGender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Disease</label>
+    <input type="text" name="disease" id="patientDisease" required>
+</div>
+
+<br>
+
+<!-- Voice Input Button -->
+<button type="button" onclick="startVoice()" class="btn-primary">
+    🎤 Voice Entry
+</button>
+
+<p id="voiceStatus"></p>
+
+<br>
+
+<button type="submit" class="btn-primary">Add Patient</button>
+```
+
+</form>
+
+<script>
+
+function startVoice(){
+
+    const status = document.getElementById("voiceStatus");
+
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    status.innerText = "Listening... Please speak patient details";
+
+    recognition.start();
+
+    recognition.onresult = function(event){
+
+        let speech = event.results[0][0].transcript.toLowerCase();
+
+        status.innerText = "You said: " + speech;
+
+        if(speech.includes("name")){
+            let name = speech.split("name")[1].split("age")[0];
+            document.getElementById("patientName").value = name.trim();
+        }
+
+        if(speech.includes("age")){
+            let age = speech.split("age")[1].split("gender")[0];
+            document.getElementById("patientAge").value = age.trim();
+        }
+
+        if(speech.includes("gender")){
+            if(speech.includes("male")){
+                document.getElementById("patientGender").value = "Male";
+            }
+            if(speech.includes("female")){
+                document.getElementById("patientGender").value = "Female";
+            }
+        }
+
+        if(speech.includes("disease")){
+            let disease = speech.split("disease")[1];
+            document.getElementById("patientDisease").value = disease.trim();
+        }
+
+    }
+
+    recognition.onerror = function(){
+        status.innerText = "Voice recognition error";
+    }
+
+}
+
+</script>
+
+{% endblock %}

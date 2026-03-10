@@ -1,0 +1,362 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Total Patients: {{ total }}</h2>
+
+<br>
+
+<!-- Disease Distribution -->
+<h3>Disease Distribution</h3>
+<canvas id="diseaseChart"></canvas>
+
+<br><br>
+
+<!-- Monthly Admissions -->
+<h3>Monthly Admissions</h3>
+<canvas id="monthlyChart"></canvas>
+
+<br><br>
+
+<!-- Patient Admission Trend -->
+<h3>Patient Admission Trend</h3>
+<canvas id="recoveryChart"></canvas>
+
+<br><br>
+
+<!-- Hospital Load Gauge -->
+<h3>Hospital Load</h3>
+<div style="width:400px;margin:auto;">
+    <canvas id="hospitalGauge"></canvas>
+</div>
+
+<br><br>
+
+<!-- Disease Correlation Network -->
+<h3>Disease Correlation Network</h3>
+<div id="network" style="height:450px;border:1px solid #ccc;border-radius:8px;"></div>
+
+<br><br>
+
+<!-- Disease Radar Chart -->
+<h3>Patient Disease Radar Chart</h3>
+<canvas id="diseaseRadar"></canvas>
+
+<br><br>
+
+<h3>Hospital Revenue vs Expense</h3>
+<canvas id="financeChart"></canvas>
+
+<br><br>
+
+<h3>Hospital Profit Trend</h3>
+<canvas id="profitChart"></canvas>
+
+<br><br>
+
+<h3>Patient Flow Sankey Diagram</h3>
+<div id="sankeyChart" style="width:900px;height:400px;"></div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- VIS NETWORK -->
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+<!-- GOOGLE CHARTS (ADD THIS LINE) -->
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+
+<!-- Existing charts -->
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+<script>
+
+/* ---------------- PATIENT ADMISSION TREND ---------------- */
+
+fetch('/api/recovery-trend')
+.then(res => res.json())
+.then(data => {
+
+    const ctx = document.getElementById('recoveryChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+
+        data: {
+            labels: data.months,
+            datasets: [{
+                label: 'Patient Admissions',
+                data: data.counts,
+                borderColor: '#36a2eb',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            }
+        }
+
+    });
+
+});
+
+
+/* ---------------- HOSPITAL LOAD GAUGE ---------------- */
+
+fetch('/api/hospital-load')
+.then(response => response.json())
+.then(data => {
+
+    const ctx = document.getElementById('hospitalGauge').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+
+        data: {
+            labels: ['Used Capacity', 'Remaining'],
+            datasets: [{
+                data: [data.percentage, 100 - data.percentage],
+                backgroundColor: ['#ff6384','#e0e0e0'],
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            circumference: 180,
+            rotation: 270,
+            cutout: '70%',
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+
+    });
+
+});
+
+
+/* ---------------- DISEASE CORRELATION NETWORK ---------------- */
+
+fetch('/api/disease-network')
+.then(response => response.json())
+.then(data => {
+
+    const container = document.getElementById('network');
+
+    const nodes = new vis.DataSet(data.nodes);
+    const edges = new vis.DataSet(data.edges);
+
+    const networkData = {
+        nodes: nodes,
+        edges: edges
+    };
+
+    const options = {
+
+        nodes: {
+            size: 20,
+            font: {
+                size: 16,
+                color: "#000"
+            },
+            scaling: {
+                min: 10,
+                max: 40
+            }
+        },
+
+        edges: {
+            width: 2,
+            color: "#888",
+            arrows: {
+                to: { enabled: true }
+            }
+        },
+
+        interaction: {
+            hover: true
+        },
+
+        physics: {
+            stabilization: false
+        }
+
+    };
+
+    new vis.Network(container, networkData, options);
+
+});
+
+
+/* ---------------- DISEASE RADAR CHART ---------------- */
+
+fetch('/api/disease-radar')
+.then(res => res.json())
+.then(data => {
+
+    const ctx = document.getElementById('diseaseRadar').getContext('2d');
+
+    new Chart(ctx, {
+
+        type: 'radar',
+
+        data: {
+            labels: data.labels,
+
+            datasets: [{
+                label: 'Disease Cases',
+                data: data.values,
+                backgroundColor: 'rgba(54,162,235,0.2)',
+                borderColor: '#36a2eb',
+                pointBackgroundColor: '#36a2eb'
+            }]
+        },
+
+        options: {
+            responsive: true,
+            scales: {
+                r: {
+                    beginAtZero: true
+                }
+            }
+        }
+
+    });
+
+});
+
+/* ---------------- REVENUE VS EXPENSE ---------------- */
+
+fetch('/api/revenue-expense')
+.then(res => res.json())
+.then(data => {
+
+    const ctx = document.getElementById('financeChart').getContext('2d');
+
+    new Chart(ctx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: data.months,
+
+            datasets: [
+
+                {
+                    label: 'Revenue',
+                    data: data.revenue,
+                    backgroundColor: '#4caf50'
+                },
+
+                {
+                    label: 'Expense',
+                    data: data.expense,
+                    backgroundColor: '#f44336'
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            }
+
+        }
+
+    });
+
+});
+
+/* ---------------- PROFIT TREND ---------------- */
+
+fetch('/api/revenue-expense')
+.then(res => res.json())
+.then(data => {
+
+    const ctx = document.getElementById('profitChart').getContext('2d');
+
+    new Chart(ctx, {
+
+        type: 'line',
+
+        data: {
+            labels: data.months,
+
+            datasets: [{
+                label: 'Profit',
+                data: data.profit,
+                borderColor: '#9c27b0',
+                backgroundColor: 'rgba(156,39,176,0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            }
+        }
+
+    });
+
+});
+
+/* -------- PATIENT FLOW SANKEY -------- */
+
+google.charts.load('current', {packages:['sankey']});
+google.charts.setOnLoadCallback(drawSankey);
+
+function drawSankey(){
+
+    var data = new google.visualization.DataTable();
+
+    data.addColumn('string', 'From');
+    data.addColumn('string', 'To');
+    data.addColumn('number', 'Patients');
+
+    data.addRows([
+        ['Registration', 'Diagnosis', 120],
+        ['Diagnosis', 'Treatment', 100],
+        ['Treatment', 'Discharge', 90],
+        ['Diagnosis', 'Lab Test', 30],
+        ['Lab Test', 'Treatment', 25],
+        ['Treatment', 'ICU', 10],
+        ['ICU', 'Discharge', 8]
+    ]);
+
+    var options = {
+        width: 900,
+        sankey: {
+            node: { colors: ['#2196f3'] }
+        }
+    };
+
+    var chart = new google.visualization.Sankey(
+        document.getElementById('sankeyChart')
+    );
+
+    chart.draw(data, options);
+}
+
+</script>
+
+{% endblock %}
